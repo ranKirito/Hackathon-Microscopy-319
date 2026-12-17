@@ -9,6 +9,8 @@ Urban Mandal and Klemen Rajer
 
 **Abstract.** One short scan sufficed to measure the area fraction of eutectic carbide at ten of twelve field centres. A second detector confirmed the other two estimates. In a replay of 48 scanning electron micrographs, our controller came within five percentage points (pp) of the expert at all twelve centres. The supplied starter met this tolerance at three and used twelve times as much beam dwell. On a further 96 windows from the same fields (set B), the controller issued 64 correct reports against the starter’s 34. Four reports missed tolerance and 28 estimates went to review.
 
+**Motivation.** As high school students, we chose Challenge 3.19 because it required relatively little advanced physics. We wanted to see how far image analysis alone could take us. Even when the starter chose every scan, our estimator cut mean absolute error by 80% ([Fig. 2](#identical-scans-different-estimates)).
+
 ![Field 636. The controller and expert masks cover nearly the same regions. The starter marks only 11% of the field as carbide.](docs/figure1.png)
 
 **Fig. 1.** At the centre of field 636, increasing the dwell from 0.3 to 10 µs per pixel changed Otsu’s estimate from 11.00% to 10.68%. Our controller measured 62.43% from the short scan, within 0.38 pp of the expert’s 62.05%. White marks carbide in both masks. The scale bar spans 200 pixels.
