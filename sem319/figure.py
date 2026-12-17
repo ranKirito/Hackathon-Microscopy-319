@@ -150,3 +150,63 @@ def plot(report, output):
     )
     put("</g></svg>")
     (output / "comparison.svg").write_text("\n".join(parts) + "\n", encoding="utf-8")
+
+
+def plot_same_scans(summary, output):
+    """Figure 2 in the paper. Plot unrounded values, then print three decimals."""
+    ink, blue, grid = "#13191b", "#096789", "#a3b5bd"
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="434" viewBox="0 0 900 434">',
+        "<title>Figure 2. Mean absolute error on identical set B scans</title>",
+        (
+            "<desc>96 short and 48 long BSE scans. Open circles show the Otsu starter, "
+            "blue circles the controller. All estimates including provisional ones count.</desc>"
+        ),
+        '<rect width="100%" height="100%" fill="white"/>',
+        '<g font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#13191b">',
+    ]
+
+    def label(x, y, value, anchor="start", color=ink, bold=False):
+        svg.append(
+            f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{color}" '
+            f'font-weight="{700 if bold else 400}">{escape(str(value))}</text>'
+        )
+
+    def line(x1, y1, x2, y2, color=grid, width=1.5):
+        svg.append(
+            f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{color}" stroke-width="{width}"/>'
+        )
+
+    def dot(x, y, filled, radius=8):
+        svg.append(
+            f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{blue if filled else "white"}" '
+            f'stroke="{blue if filled else ink}" stroke-width="3.5"/>'
+        )
+
+    label(4, 33, "Specimen", bold=True)
+    label(404, 33, "MAE (pp)", "middle", bold=True)
+    dot(590, 24, False, 6.5)
+    label(698, 33, "Starter", "end", bold=True)
+    dot(739, 24, True, 6.5)
+    label(895, 33, "Controller", "end", blue, True)
+    line(4, 51, 896, 51, ink, 2)
+    for tick in range(0, 21, 5):
+        x = 244 + 16 * tick
+        line(x, 61, x, 386)
+        line(x, 386, x, 395, ink, 2)
+        label(x, 424, tick, "middle")
+    line(244, 386, 564, 386, ink, 2)
+    line(4, 306, 896, 306)
+    for i, row in enumerate(summary):
+        y = 103 + 81 * i
+        pooled = row["specimen"] == "Pooled"
+        a, b = row["starter_mae_pp"], row["controller_mae_pp"]
+        left, right = 244 + 16 * b, 244 + 16 * a
+        line(left, y, right, y, "#667479", 3)
+        dot(right, y, False)
+        dot(left, y, True)
+        label(4, y + 9, row["specimen"], bold=pooled)
+        label(698, y + 9, f"{a:.3f}", "end", ink, pooled)
+        label(895, y + 9, f"{b:.3f}", "end", blue, pooled)
+    svg.extend(["</g>", "</svg>"])
+    (output / "figure2.svg").write_text("\n".join(svg) + "\n", encoding="utf-8")

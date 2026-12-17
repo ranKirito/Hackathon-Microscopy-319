@@ -10,13 +10,19 @@ On the **12 registered centres**, all 12 reports were within 5 percentage points
 
 [Run the notebook](replay.ipynb) · [Decision rule](sem319/policy.py) · [Method and outputs](docs/method.md) · [Rebuild from pixels](docs/rebuild.md) · [Sources](docs/sources.md)
 
+## Reproduce Figure 2 on identical scans
+
+From the repository root, run `python3 -m sem319.figure2` with Python 3.13. This offline check needs no third-party packages. It rebuilds the Otsu gate’s purchases from saved risks, pairs the readings and writes `figure2.svg`, `figure2_pairs.csv` and `figure2_summary.csv` in a fresh run directory.
+
+On the starter’s **96 short and 48 long BSE scans**, mean absolute error fell from **13.196 to 2.669 pp** at 518.4 dwell units for each method. This includes 24 provisional estimates. The adaptive controller chooses its own scans in Table 2 and achieves 2.541 pp at 160.2 units.
+
+[View Figure 2](docs/figure2.svg) · [Check a pair or rerun the starter from pixels](docs/figure2.md) · [Pairing code](sem319/figure2.py)
+
 ## Reproduce the results
 
-Use Python 3.13. The repository includes the numerical model outputs and compressed binary evaluation layers for all 588 positions. After installing NumPy and SciPy, the replay runs offline on CPU without a model download, GPU or access token.
+For the full replay, use Python 3.13. The repository includes the numerical model outputs and compressed binary evaluation layers for all 588 positions. Run the commands below from the root of this checkout or unpacked archive. After installing NumPy and SciPy, the replay runs offline on CPU without a model download, GPU or access token.
 
 ```sh
-git clone https://github.com/ranKirito/Microscopy_319.git
-cd Microscopy_319
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -25,7 +31,7 @@ python -m sem319 --full --verify
 
 On Windows use `py -3.13 -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell.
 
-A successful full run prints **Verified 2,088 decisions and 396 paired outlines.** It checks the combined method, both individual models and three additional comparisons against the [archived decisions](reference/decisions.csv). It also recalculates 26 matched-cost schedules and fits the uncertainty model on donor measurements. Any mismatch fails the check. Each run creates a new folder under `runs/`.
+A successful full run prints **Verified 2,088 decisions and 396 paired outlines.** It checks the combined method, both individual models and three additional comparisons against the [archived decisions](reference/decisions.csv). It recalculates 26 matched-cost schedules, fits the uncertainty model on donor measurements and rebuilds Figure 2 from the recomputed controller readings and the archived starter observations. Any mismatch fails the check. Each run creates a new folder under `runs/`.
 
 | Goal | Command |
 |---|---|

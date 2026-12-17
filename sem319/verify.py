@@ -6,6 +6,7 @@ from statistics import mean
 import numpy as np
 
 from .dataset import SE, SIZE, crop, fields, locations, scan_id
+from .figure2 import reproduce as reproduce_figure2
 from .files import REFERENCE, check, checked, read_json, rows, write_csv, write_json
 from .readouts import TOL
 from .schedules import compare_schedules
@@ -251,6 +252,7 @@ def verify(output, outcomes, full):
         check(not expected, "Missing schedules")
         write_csv(output / "schedules.csv", schedules)
         result["schedules"] = len(schedules)
+        result["figure2"] = reproduce_figure2(output, outcomes)
     write_json(output / "verified.json", result)
     print(
         f"Verified {count:,} decisions and {result['masks']['compared']} paired outlines."
