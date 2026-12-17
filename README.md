@@ -94,7 +94,7 @@ python -m pip install -r requirements.txt
 python -m sem319 --full --verify
 ```
 
-On Windows, use `py -3.13 -m venv .venv` and activate with `.venv\Scripts\Activate.ps1` in PowerShell.
+On Windows, use `py -3.13 -m venv .venv` and activate with `.\.venv\Scripts\Activate.ps1` in PowerShell.
 
 After installation, the replay runs offline on CPU using saved model outputs and packed annotations. It checks six methods against the [archived decisions](reference/decisions.csv), evaluates 26 schedules and rebuilds Figure 2. Look for **“Verified 2,088 decisions and 396 paired outlines.”** The next line gives the run directory.
 
